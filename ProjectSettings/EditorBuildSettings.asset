@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes: []
+  m_configObjects:
+    Unity.XR.OpenVR.Settings: {fileID: 11400000, guid: 134a1be5d3d1eb141b2021172fca8db4, type: 2}
+    com.unity.addressableassets: {fileID: 11400000, guid: 0b07fd3d320ff0e4f8a3e8108ef6c4e2, type: 2}
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 289c1b55c9541489481df5cc06664110, type: 3}
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 7816f57b26095c24490e3e2a142360b2, type: 2}
+    com.unity.xr.openxr.settings4: {fileID: 11400000, guid: eb271e17c271b8f4ab458827b810f478, type: 2}
+    xr.sdk.mock-hmd.settings: {fileID: 11400000, guid: 45696bcc77c911d4298cf42b1369959a, type: 2}
+  m_UseUCBPForAssetBundles: 0
