@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events; // <- TAMBAHKAN INI
 
 namespace NavKeypad
 {
@@ -8,6 +9,12 @@ namespace NavKeypad
     {
         [Header("Value")]
         [SerializeField] private string value;
+
+        // ===== TAMBAHAN UNTUK MQTT BRIDGE =====
+        [Header("Event saat ditekan")]
+        public UnityEvent<string> onButtonPressed; // Event yang mengirim 'value'
+        // ======================================
+
         [Header("Button Animation Settings")]
         [SerializeField] private float bttnspeed = 0.1f;
         [SerializeField] private float moveDist = 0.0025f;
@@ -21,6 +28,10 @@ namespace NavKeypad
             {
                 keypad.AddInput(value);
                 StartCoroutine(MoveSmooth());
+
+                // ===== TAMBAHAN: Panggil Event =====
+                onButtonPressed?.Invoke(value);
+                // ===================================
             }
         }
 
@@ -58,13 +69,10 @@ namespace NavKeypad
             moving = false;
         }
 
-        // --- KODE TAMBAHAN UNTUK VR ---
         private void OnTriggerEnter(Collider other)
         {
-            // Mengecek apakah yang menyentuh tombol memiliki Tag "Player" (Jari VR kita)
             if (other.CompareTag("Player"))
             {
-                // Memanggil fungsi menekan tombol bawaan asset ini
                 PressButton();
             }
         }
