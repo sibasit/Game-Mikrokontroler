@@ -10,7 +10,6 @@ public class Puzzle1Manager : MonoBehaviour
 
     [Header("VR UI References")]
     public TextMeshProUGUI statusText;
-    // Sequence Indicators dan Material sudah dihapus karena VR tidak boleh tahu urutannya
     public GameObject successPanel;
     public GameObject failPanel;
 
@@ -23,7 +22,7 @@ public class Puzzle1Manager : MonoBehaviour
 
     void Start()
     {
-        Debug.Log("[PUZZLE 1] Script Puzzle1Manager sudah berjalan!"); // TAMBAHKAN INI
+        Debug.Log("[PUZZLE 1] Script Puzzle1Manager sudah berjalan!");
 
         if (mqttManager != null)
         {
@@ -32,7 +31,7 @@ public class Puzzle1Manager : MonoBehaviour
         }
         else
         {
-            Debug.LogError("[PUZZLE 1] Mqtt Manager BELUM DI-ASSIGN di Inspector!"); // TAMBAHKAN INI JUGA
+            Debug.LogError("[PUZZLE 1] Mqtt Manager BELUM DI-ASSIGN di Inspector!");
         }
     }
 
@@ -51,30 +50,31 @@ public class Puzzle1Manager : MonoBehaviour
 
     private void HandleSequenceReceived(string[] sequence)
     {
-        // VR TIDAK menampilkan urutan warna.
-        // VR hanya mengetahui bahwa giliran input sudah dimulai.
         puzzleActive = true;
-        statusText.text = "LED menyala di hardware! Dengarkan urutannya!";
 
-        Debug.Log("[GAME] Urutan diterima dari ESP32, VR tidak menampilkan visual. Menunggu input...");
+        // Kalkulasi ronde: Jika sequence length 3 = Ronde 1, 4 = Ronde 2, 5 = Ronde 3
+        int currentRound = sequence.Length - 2;
+
+        statusText.text = $"RONDE {currentRound}/3: LED menyala di hardware! Dengarkan urutannya!";
+        Debug.Log($"[GAME] Urutan Ronde {currentRound} diterima dari ESP32.");
     }
+
     void Update()
     {
-        // Tes menggunakan tombol Space
         if (Input.GetKeyDown(KeyCode.Space) && !puzzleActive)
         {
             Debug.Log("[DEBUG] Tombol Space ditekan, memulai puzzle...");
             StartPuzzle();
         }
 
-        // Tes tombol warna menggunakan keyboard
         if (puzzleActive)
         {
             if (Input.GetKeyDown(KeyCode.R)) OnVRButtonPressed("red");
             if (Input.GetKeyDown(KeyCode.G)) OnVRButtonPressed("green");
-            if (Input.GetKeyDown(KeyCode.B)) OnVRButtonPressed("blue");
+            if (Input.GetKeyDown(KeyCode.Y)) OnVRButtonPressed("yellow");
         }
     }
+
     private void HandleResultReceived(bool success, string message)
     {
         if (success)
@@ -82,7 +82,7 @@ public class Puzzle1Manager : MonoBehaviour
             puzzleActive = false;
             successPanel.SetActive(true);
             failPanel.SetActive(false);
-            statusText.text = "🎉 PUZZLE BERHASIL! Pintu terbuka!";
+            statusText.text = "🎉 LEVEL 1 SELESAI! Pintu terbuka!";
 
             if (doorTarget != null)
             {

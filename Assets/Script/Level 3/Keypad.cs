@@ -11,8 +11,10 @@ namespace NavKeypad
         [Header("Events")]
         [SerializeField] private UnityEvent onAccessGranted;
         [SerializeField] private UnityEvent onAccessDenied;
+
+        // FIX: Diubah jadi STRING agar angka 0 di depan tidak hilang
         [Header("Combination Code (9 Numbers Max)")]
-        [SerializeField] private int keypadCombo = 12345;
+        [SerializeField] private string keypadCombo = "12345";
 
         public UnityEvent OnAccessGranted => onAccessGranted;
         public UnityEvent OnAccessDenied => onAccessDenied;
@@ -49,7 +51,6 @@ namespace NavKeypad
             panelMesh.material.SetVector("_EmissionColor", screenNormalColor * screenIntensity);
         }
 
-
         //Gets value from pressedbutton
         public void AddInput(string input)
         {
@@ -61,7 +62,7 @@ namespace NavKeypad
                     CheckCombo();
                     break;
                 default:
-                    if (currentInput != null && currentInput.Length == 9) // 9 max passcode size 
+                    if (currentInput != null && currentInput.Length == 9)
                     {
                         return;
                     }
@@ -71,21 +72,16 @@ namespace NavKeypad
             }
 
         }
+
         public void CheckCombo()
         {
-            if (int.TryParse(currentInput, out var currentKombo))
-            {
-                bool granted = currentKombo == keypadCombo;
-                if (!displayingResult)
-                {
-                    StartCoroutine(DisplayResultRoutine(granted));
-                }
-            }
-            else
-            {
-                Debug.LogWarning("Couldn't process input for some reason..");
-            }
+            // FIX: Pengecekan teks (String) murni agar 00123 == 00123
+            bool granted = (currentInput == keypadCombo);
 
+            if (!displayingResult)
+            {
+                StartCoroutine(DisplayResultRoutine(granted));
+            }
         }
 
         //mainly for animations 
@@ -127,5 +123,13 @@ namespace NavKeypad
             audioSource.PlayOneShot(accessGrantedSfx);
         }
 
+        // ==========================================
+        // FUNGSI UNTUK DIKONTROL DARI PUZZLE 3 MANAGER
+        // ==========================================
+        public void SetCombo(string newCombo)
+        {
+            keypadCombo = newCombo;
+            Debug.Log("[KEYPAD] Kombinasi baru telah disetel otomatis menjadi: " + newCombo);
+        }
     }
 }
